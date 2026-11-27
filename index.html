@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tovenarai — tovenarij met AI</title>
+  <meta name="description" content="Tovenarai: tovenarij met AI. Binnenkort meer.">
+  <meta name="theme-color" content="#0d0b1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3.2 9.8L29 15l-9.8 3.2L16 28l-3.2-9.8L3 15l9.8-3.2z' fill='%23f5c96a'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #0d0b1e;
+      --bg-2: #1b1440;
+      --text: #ece8ff;
+      --muted: #a69fd0;
+      --gold: #f5c96a;
+      --violet: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body {
+      background: radial-gradient(ellipse at 50% 30%, var(--bg-2) 0%, var(--bg) 70%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 16px;
+    }
+    .sky { position: fixed; inset: 0; pointer-events: none; }
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      border-radius: 50%;
+      background: #fff;
+      opacity: .2;
+      animation: twinkle var(--d) ease-in-out infinite;
+      animation-delay: var(--o);
+    }
+    @keyframes twinkle { 50% { opacity: .9; } }
+    main { position: relative; text-align: center; max-width: 36rem; }
+    .spark {
+      width: 56px; height: 56px;
+      margin: 0 auto 1.5rem;
+      filter: drop-shadow(0 0 18px rgba(245, 201, 106, .55));
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float { 50% { transform: translateY(-6px) rotate(8deg); } }
+    h1 {
+      font-size: clamp(2.6rem, 11vw, 5rem);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1;
+    }
+    h1 .ai {
+      background: linear-gradient(90deg, var(--gold), var(--violet));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .tagline {
+      margin-top: 1rem;
+      font-size: clamp(1.1rem, 4vw, 1.35rem);
+      color: var(--muted);
+    }
+    .soon {
+      display: inline-block;
+      margin-top: 2.5rem;
+      padding: .5rem 1.1rem;
+      border: 1px solid rgba(167, 139, 250, .35);
+      border-radius: 999px;
+      font-size: .9rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--violet);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .star, .spark { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <main>
+    <svg class="spark" viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 2l3.2 9.8L29 15l-9.8 3.2L16 28l-3.2-9.8L3 15l9.8-3.2z" fill="#f5c96a"/>
+    </svg>
+    <h1>Tovenar<span class="ai">AI</span></h1>
+    <p class="tagline">Tovenarij met AI.</p>
+    <p class="soon">Binnenkort meer</p>
+  </main>
+  <script>
+    const sky = document.querySelector('.sky');
+    for (let i = 0; i < 70; i++) {
+      const s = document.createElement('span');
+      s.className = 'star';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.setProperty('--d', (2 + Math.random() * 4) + 's');
+      s.style.setProperty('--o', (-Math.random() * 6) + 's');
+      sky.appendChild(s);
+    }
+  </script>
+</body>
+</html>
