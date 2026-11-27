@@ -2,104 +2,200 @@
 <html lang="nl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tovenarai — tovenarij met AI</title>
-  <meta name="description" content="Tovenarai: tovenarij met AI. Binnenkort meer.">
-  <meta name="theme-color" content="#0d0b1e">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3.2 9.8L29 15l-9.8 3.2L16 28l-3.2-9.8L3 15l9.8-3.2z' fill='%23f5c96a'/%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tovenarai</title>
+  <meta name="description" content="Tovenarai: tovenarij met AI.">
+  <meta name="theme-color" content="#0b1533">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%238fe3ea'/%3E%3Cstop offset='1' stop-color='%23d77cc2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M16 2Q16 16 30 16Q16 16 16 30Q16 16 2 16Q16 16 16 2z' fill='url(%23g)'/%3E%3C/svg%3E">
   <style>
+    /* Stijl van de Frisius-demo: navy met violette en blauwe gloed, "AI" in het verloop ijs → roze.
+       Het oranje accent is vervangen door maanlicht. Animaties alleen met canvas, opacity en background-position. */
     :root {
-      --bg: #0d0b1e;
-      --bg-2: #1b1440;
-      --text: #ece8ff;
-      --muted: #a69fd0;
-      --gold: #f5c96a;
-      --violet: #a78bfa;
+      --navy: #0b1533;
+      --nacht: #140f33;
+      --diep: #1d1240;
+      --gloed-violet: rgba(140, 62, 196, .30);
+      --gloed-blauw: rgba(22, 74, 156, .52);
+      --ijs: #8fe3ea;
+      --roze: #d77cc2;
+      --maan: #f3e6bf;
+      --ink: #eef1fb;
+      --soft: #b9c0dc;
+      --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      color-scheme: dark;
     }
     * { box-sizing: border-box; margin: 0; }
-    html, body { height: 100%; }
+    html { background: var(--navy); height: 100%; }
     body {
-      background: radial-gradient(ellipse at 50% 30%, var(--bg-2) 0%, var(--bg) 70%);
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100%;
+      color: var(--ink);
+      font: 400 17px/1.6 var(--font);
+      -webkit-font-smoothing: antialiased;
+      background:
+        radial-gradient(120vmax 90vmax at 85% -10%, var(--gloed-violet), transparent 60%),
+        radial-gradient(110vmax 90vmax at -10% 110%, var(--gloed-blauw), transparent 60%),
+        linear-gradient(160deg, var(--navy) 0%, var(--nacht) 55%, var(--diep) 100%);
+      background-attachment: fixed;
       display: grid;
       place-items: center;
       overflow: hidden;
+      touch-action: none;
       padding: 16px;
     }
-    .sky { position: fixed; inset: 0; pointer-events: none; }
-    .star {
-      position: absolute;
-      width: 2px; height: 2px;
-      border-radius: 50%;
-      background: #fff;
-      opacity: .2;
-      animation: twinkle var(--d) ease-in-out infinite;
-      animation-delay: var(--o);
-    }
-    @keyframes twinkle { 50% { opacity: .9; } }
-    main { position: relative; text-align: center; max-width: 36rem; }
-    .spark {
-      width: 56px; height: 56px;
-      margin: 0 auto 1.5rem;
-      filter: drop-shadow(0 0 18px rgba(245, 201, 106, .55));
-      animation: float 6s ease-in-out infinite;
-    }
-    @keyframes float { 50% { transform: translateY(-6px) rotate(8deg); } }
+    canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; }
+    #netwerk { opacity: 0; transition: opacity 1.2s ease-out; }
+    #netwerk.aan { opacity: 1; }
+    main { position: relative; z-index: 1; text-align: center; display: grid; gap: 16px; }
     h1 {
-      font-size: clamp(2.6rem, 11vw, 5rem);
-      font-weight: 700;
-      letter-spacing: -.02em;
+      font-size: clamp(2.8rem, 11vw, 5.4rem);
+      font-weight: 600;
+      letter-spacing: -.035em;
       line-height: 1;
+      white-space: nowrap;
     }
     h1 .ai {
-      background: linear-gradient(90deg, var(--gold), var(--violet));
+      background: linear-gradient(90deg, var(--ijs), var(--roze), var(--ijs));
+      background-size: 200% 100%;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      animation: stroom 6s linear infinite;
     }
-    .tagline {
-      margin-top: 1rem;
-      font-size: clamp(1.1rem, 4vw, 1.35rem);
-      color: var(--muted);
-    }
-    .soon {
-      display: inline-block;
-      margin-top: 2.5rem;
-      padding: .5rem 1.1rem;
-      border: 1px solid rgba(167, 139, 250, .35);
-      border-radius: 999px;
-      font-size: .9rem;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-      color: var(--violet);
-    }
+    @keyframes stroom { to { background-position: -200% 0; } }
+    .lijn { font-size: clamp(1.05rem, 3.5vw, 1.3rem); color: var(--soft); }
     @media (prefers-reduced-motion: reduce) {
-      .star, .spark { animation: none; }
+      h1 .ai { animation: none; }
     }
   </style>
 </head>
 <body>
-  <div class="sky" aria-hidden="true"></div>
+  <canvas id="netwerk" aria-hidden="true"></canvas>
+  <canvas id="magie" aria-hidden="true"></canvas>
   <main>
-    <svg class="spark" viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M16 2l3.2 9.8L29 15l-9.8 3.2L16 28l-3.2-9.8L3 15l9.8-3.2z" fill="#f5c96a"/>
-    </svg>
     <h1>Tovenar<span class="ai">AI</span></h1>
-    <p class="tagline">Tovenarij met AI.</p>
-    <p class="soon">Binnenkort meer</p>
+    <p class="lijn">Tovenarij met AI.</p>
   </main>
   <script>
-    const sky = document.querySelector('.sky');
-    for (let i = 0; i < 70; i++) {
-      const s = document.createElement('span');
-      s.className = 'star';
-      s.style.left = Math.random() * 100 + '%';
-      s.style.top = Math.random() * 100 + '%';
-      s.style.setProperty('--d', (2 + Math.random() * 4) + 's');
-      s.style.setProperty('--o', (-Math.random() * 6) + 's');
-      sky.appendChild(s);
-    }
+  (function () {
+    var rustig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (rustig) return;
+    var MAAN = '243,230,191', KLEUREN = ['143,227,234', '215,124,194', MAAN];
+
+    /* Achtergrond: het netwerk uit de Frisius-demo, zelfde aantal en snelheid; bij de muis maanlicht */
+    (function () {
+      var cv = document.getElementById('netwerk');
+      if (!cv.getContext || (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2) return;
+      var ctx = cv.getContext('2d'), W = 0, H = 0, pts = [], muis = { x: -999, y: -999 }, laatst = 0, loopt = true, traag = 0, metingen = 0;
+      function maat() {
+        W = cv.width = innerWidth; H = cv.height = innerHeight;
+        var n = Math.min(46, Math.round(W * H / 38000)); pts = [];
+        for (var i = 0; i < n; i++) pts.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25 });
+      }
+      maat(); addEventListener('resize', maat);
+      addEventListener('pointermove', function (e) { muis.x = e.clientX; muis.y = e.clientY; }, { passive: true });
+      document.addEventListener('visibilitychange', function () { loopt = !document.hidden; if (loopt) requestAnimationFrame(teken); });
+      function teken(t) {
+        if (!loopt) return;
+        var dt = t - laatst;
+        if (dt < 33) { requestAnimationFrame(teken); return; }   /* maximaal 30 beelden per seconde */
+        if (laatst && metingen < 60) { metingen++; if (dt > 60) traag++; if (metingen === 60 && traag > 15) { cv.classList.remove('aan'); loopt = false; return; } }
+        laatst = t;
+        ctx.clearRect(0, 0, W, H);
+        for (var i = 0; i < pts.length; i++) {
+          var p = pts[i];
+          var mx = muis.x - p.x, my = muis.y - p.y, md = mx * mx + my * my;
+          if (md < 40000) { p.vx += mx * 0.00002; p.vy += my * 0.00002; }
+          p.vx *= 0.995; p.vy *= 0.995; p.x += p.vx; p.y += p.vy;
+          if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+          for (var j = i + 1; j < pts.length; j++) {
+            var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, dd = dx * dx + dy * dy;
+            if (dd < 26000) { ctx.strokeStyle = 'rgba(160,180,255,' + (0.16 * (1 - dd / 26000)).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+          }
+          ctx.fillStyle = md < 40000 ? 'rgba(' + MAAN + ',.8)' : 'rgba(200,190,255,.5)';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, 6.283); ctx.fill();
+        }
+        requestAnimationFrame(teken);
+      }
+      cv.classList.add('aan'); requestAnimationFrame(teken);
+    })();
+
+    /* Voorgrond: sterretjes rond "AI" en de toverstaf */
+    (function () {
+      var cv = document.getElementById('magie');
+      if (!cv.getContext) return;
+      var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, ai = document.querySelector('h1 .ai'), h1 = document.querySelector('h1');
+      var sterren = [], spoor = [], laatstBewogen = -1e9, loopt = true, vorige = null, zwaaiStart = 0;
+      function maat() {
+        dpr = Math.min(2, window.devicePixelRatio || 1);
+        W = innerWidth; H = innerHeight;
+        cv.width = W * dpr; cv.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      maat(); addEventListener('resize', maat);
+
+      function ster(x, y, r, kleur, a) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.fillStyle = 'rgba(' + kleur + ',' + a.toFixed(3) + ')';
+        ctx.shadowColor = 'rgba(' + kleur + ',' + (a * .8).toFixed(3) + ')';
+        ctx.shadowBlur = r * 2.5;
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.quadraticCurveTo(0, 0, r, 0);
+        ctx.quadraticCurveTo(0, 0, 0, r);
+        ctx.quadraticCurveTo(0, 0, -r, 0);
+        ctx.quadraticCurveTo(0, 0, 0, -r);
+        ctx.fill();
+        ctx.restore();
+      }
+      function strooi(x, y, n) {
+        for (var i = 0; i < n; i++) spoor.push({ x: x, y: y, vx: (Math.random() - .5) * .6, vy: (Math.random() - .5) * .6, l: 1, k: KLEUREN[(Math.random() * 3) | 0], r: 1.5 + Math.random() * 2 });
+      }
+      /* Eén fijne vonk per ~10 pixels beweging, zodat snel bewegen niet drukker wordt */
+      addEventListener('pointermove', function (e) {
+        laatstBewogen = performance.now();
+        if (vorige && Math.hypot(e.clientX - vorige.x, e.clientY - vorige.y) < 10) return;
+        vorige = { x: e.clientX, y: e.clientY };
+        strooi(e.clientX, e.clientY, 1);
+      }, { passive: true });
+      document.addEventListener('visibilitychange', function () { loopt = !document.hidden; if (loopt) requestAnimationFrame(teken); });
+
+      function teken(t) {
+        if (!loopt) return;
+        ctx.clearRect(0, 0, W, H);
+        var a = ai.getBoundingClientRect(), w = h1.getBoundingClientRect();
+        var mx = a.left + a.width / 2, my = a.top + a.height / 2;
+
+        /* Sterrenstof: af en toe één sterretje rond "AI" */
+        if (Math.random() < .006) sterren.push({ x: mx + (Math.random() - .5) * a.width * 2.2, y: my + (Math.random() - .5) * a.height * 1.8, r: 3 + Math.random() * 5, k: KLEUREN[(Math.random() * 3) | 0], b: t, d: 1600 + Math.random() * 1200 });
+        sterren = sterren.filter(function (s) {
+          var f = (t - s.b) / s.d;
+          if (f >= 1) return false;
+          var g = Math.sin(f * Math.PI);
+          ster(s.x, s.y, s.r * (.4 + .6 * g), s.k, g * .9);
+          return true;
+        });
+
+        /* Toverstaf: zonder aanwijzer af en toe één rustige zwaai langs het woord (elke 12 s, 3 s lang) */
+        if (t - laatstBewogen > 4000) {
+          var fase = (t - zwaaiStart) % 12000;
+          if (fase < 3000 && Math.random() < .5) {
+            var k = fase / 3000, cx = w.left + w.width / 2, cy = w.top + w.height / 2;
+            var rx = Math.min(W * .4, w.width * .7), ry = Math.min(H * .2, 90);
+            strooi(cx - rx + 2 * rx * k, cy + ry * .6 - Math.sin(k * Math.PI) * ry * 1.6, 1);
+          }
+        } else zwaaiStart = t;
+        spoor = spoor.filter(function (d) {
+          d.x += d.vx; d.y += d.vy; d.vy += .02; d.l -= .025;
+          if (d.l <= 0) return false;
+          ster(d.x, d.y, d.r * d.l + .8, d.k, d.l);
+          return true;
+        });
+        requestAnimationFrame(teken);
+      }
+      requestAnimationFrame(teken);
+    })();
+  })();
   </script>
 </body>
 </html>
