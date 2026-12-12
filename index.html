@@ -64,14 +64,8 @@
     }
     @keyframes stroom { to { background-position: -200% 0; } }
     .lijn { font-size: clamp(1.05rem, 3.5vw, 1.3rem); color: var(--soft); }
-    nav { position: fixed; top: 16px; right: 16px; z-index: 2; }
-    nav button { font: inherit; font-size: .95rem; color: var(--ink); background: rgba(255,255,255,.06); border: 1px solid rgba(243,230,191,.45); border-radius: 999px; padding: 10px 18px; cursor: pointer; }
-    nav button:hover, nav button:focus-visible { background: rgba(243,230,191,.16); }
-    #nieuw { margin: auto; width: min(26rem, calc(100vw - 32px)); padding: 28px 24px; text-align: center; color: var(--ink); background: var(--diep); border: 1px solid rgba(243,230,191,.45); border-radius: 18px; }
-    #nieuw::backdrop { background: rgba(6,10,28,.7); }
-    #nieuw h2 { font-size: 1.4rem; line-height: 1.3; color: var(--maan); }
-    #nieuw p { margin: 12px 0 20px; color: var(--soft); }
-    #nieuw button { font: inherit; font-size: .95rem; color: var(--navy); background: var(--maan); border: 0; border-radius: 999px; padding: 8px 22px; cursor: pointer; }
+    aside { position: fixed; left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 1; width: fit-content; max-width: 24rem; margin: 0 auto; padding: 12px 18px; text-align: center; font-size: .85rem; line-height: 1.45; color: var(--soft); background: rgba(29,18,64,.85); border: 1px solid rgba(243,230,191,.35); border-radius: 12px; }
+    aside strong { display: block; font-size: .95rem; font-weight: 600; color: var(--maan); }
     @media (prefers-reduced-motion: reduce) {
       h1 .ai { animation: none; }
     }
@@ -80,18 +74,14 @@
 <body>
   <canvas id="netwerk" aria-hidden="true"></canvas>
   <canvas id="magie" aria-hidden="true"></canvas>
-  <nav aria-label="Menu">
-    <button type="button" popovertarget="nieuw">Binnenkort</button>
-  </nav>
-  <div id="nieuw" popover aria-labelledby="nieuw-titel">
-    <h2 id="nieuw-titel">Achter de schermen werken we aan iets nieuws</h2>
-    <p>Kom gauw terug om te ontdekken wat het is.</p>
-    <button type="button" popovertarget="nieuw" popovertargetaction="hide">Sluiten</button>
-  </div>
   <main>
     <h1>Tovenar<span class="ai">AI</span></h1>
     <p class="lijn">Tovenarij met AI.</p>
   </main>
+  <aside>
+    <strong>Achter de schermen werken we aan iets nieuws</strong>
+    Kom gauw terug om te ontdekken wat het is.
+  </aside>
   <script>
   (function () {
     var rustig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
