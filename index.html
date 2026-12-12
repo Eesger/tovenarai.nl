@@ -64,6 +64,8 @@
     }
     @keyframes stroom { to { background-position: -200% 0; } }
     .lijn { font-size: clamp(1.05rem, 3.5vw, 1.3rem); color: var(--soft); }
+    aside { position: fixed; left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 1; width: fit-content; max-width: 24rem; margin: 0 auto; padding: 12px 18px; text-align: center; font-size: .85rem; line-height: 1.45; color: var(--soft); background: rgba(29,18,64,.85); border: 1px solid rgba(243,230,191,.35); border-radius: 12px; }
+    aside strong { display: block; font-size: .95rem; font-weight: 600; color: var(--maan); }
     @media (prefers-reduced-motion: reduce) {
       h1 .ai { animation: none; }
     }
@@ -76,6 +78,10 @@
     <h1>Tovenar<span class="ai">AI</span></h1>
     <p class="lijn">Tovenarij met AI.</p>
   </main>
+  <aside>
+    <strong>Achter de schermen werken we aan iets nieuws</strong>
+    Kom gauw terug om te ontdekken wat het is.
+  </aside>
   <script>
   (function () {
     var rustig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
